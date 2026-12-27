@@ -1,3 +1,20 @@
+# Edith Guru
+
+Asisten AI pribadi berbahasa Indonesia, dibuat dari
+[OpenJarvis](https://github.com/open-jarvis/OpenJarvis) (lisensi [Apache 2.0](LICENSE)).
+Ini versi yang sudah diubah dan bukan rilis resmi OpenJarvis.
+
+Perubahan dari versi asli:
+
+- Suara bawaan Windows, termasuk Microsoft Andika (`speech/windows_tts.py`)
+- Pilihan mesin dan wilayah pencarian (`tools/web_search.py`)
+- Nama asisten, banner, dan perintah `edith` (`scripts/windows/edith.cmd`)
+
+Nama paket internal tetap `openjarvis` supaya pembaruan resmi mudah digabungkan.
+README asli ada di bawah ini.
+
+---
+
 <div align="center">
   <img alt="OpenJarvis" src="assets/OpenJarvis_Horizontal_Logo.png" width="400">
 

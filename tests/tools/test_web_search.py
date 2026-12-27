@@ -183,6 +183,16 @@ class TestWebSearchTool:
         assert "Offline fallback result" in result.content
         duckduckgo_results.text.assert_called_once_with("test query", max_results=5)
 
+    def test_duckduckgo_backend_and_region_env(self, monkeypatch, duckduckgo_results):
+        """The ddgs backend and region can be set from the environment."""
+        monkeypatch.setenv("OPENJARVIS_DDGS_BACKEND", "google")
+        monkeypatch.setenv("OPENJARVIS_DDGS_REGION", "id-id")
+        result = WebSearchTool(engine="duckduckgo").execute(query="test query")
+        assert result.success is True
+        duckduckgo_results.text.assert_called_once_with(
+            "test query", max_results=5, backend="google", region="id-id"
+        )
+
     def test_execute_duckduckgo_fallback_format(self, monkeypatch):
         """DuckDuckGo fallback returns properly formatted results."""
         mock_tavily_module = MagicMock()

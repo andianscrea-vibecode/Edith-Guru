@@ -637,7 +637,13 @@ class WebSearchTool(BaseTool):
         from ddgs import DDGS
 
         ddgs = DDGS()
-        raw_results = list(ddgs.text(query, max_results=max_results))
+        # Optional overrides; when unset, the ddgs defaults apply.
+        options = {
+            "backend": os.environ.get("OPENJARVIS_DDGS_BACKEND"),
+            "region": os.environ.get("OPENJARVIS_DDGS_REGION"),
+        }
+        options = {key: value for key, value in options.items() if value}
+        raw_results = list(ddgs.text(query, max_results=max_results, **options))
         results = []
         for r in raw_results:
             title = r.get("title", "Untitled")
